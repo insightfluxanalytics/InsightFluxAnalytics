@@ -4,271 +4,1314 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InsightFlux Analytics | Smarter Decisions</title>
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #0d1117;
+            --accent-1: #7c3aed;
+            --accent-2: #06b6d4;
+            --accent-3: #14b8a6;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --card-bg: #161b22;
+            --soft-bg: #1c2128;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Background */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent-1);
+            border-radius: 50%;
+            opacity: 0.3;
+            filter: blur(2px);
+            animation: floatParticle 15s infinite;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 70%; top: 40%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; top: 60%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 80%; top: 80%; animation-delay: 6s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; top: 30%; animation-delay: 8s; }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(13, 17, 23, 0.8);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-area:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--accent-1);
+            transition: all 0.4s ease;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+
+        .logo-img:hover {
+            border-color: var(--accent-2);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 16px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(22, 27, 34, 0.95);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 12px;
+            min-width: 180px;
+            z-index: 200;
+            padding: 10px 0;
+            backdrop-filter: blur(20px);
+            animation: dropdownSlide 0.3s ease;
+        }
+
+        @keyframes dropdownSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(124, 58, 237, 0.25);
+            color: #fff;
+            padding-left: 24px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 7% 100px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 60px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .pill {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            animation: slideInLeft 0.8s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+        }
+
+        .hero-content > div > p:not(.pill) {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .hero-actions {
+            margin-top: 36px;
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.7s;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn.ghost {
+            border: 2px solid rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .btn.ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Section */
+        .section {
+            padding: 120px 7%;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInScale 0.8s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardSlideIn 0.6s ease forwards;
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+            border-color: var(--accent-1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Work */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+            gap: 32px;
+        }
+
+        .work-card {
+            background: var(--soft-bg);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            opacity: 0;
+            animation: cardSlideIn 0.6s ease forwards;
+        }
+
+        .work-card:nth-child(1) { animation-delay: 0.1s; }
+        .work-card:nth-child(2) { animation-delay: 0.15s; }
+        .work-card:nth-child(3) { animation-delay: 0.2s; }
+        .work-card:nth-child(4) { animation-delay: 0.25s; }
+        .work-card:nth-child(5) { animation-delay: 0.3s; }
+        .work-card:nth-child(6) { animation-delay: 0.35s; }
+        .work-card:nth-child(7) { animation-delay: 0.4s; }
+        .work-card:nth-child(8) { animation-delay: 0.45s; }
+
+        .work-card:hover {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 15px 35px rgba(20, 184, 166, 0.4);
+            border-color: var(--accent-3);
+        }
+
+        .work-card h3 {
+            margin: 12px 0;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .tag {
+            background: rgba(20, 184, 166, 0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-3);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .work-card:hover .tag {
+            background: rgba(20, 184, 166, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        /* About Section Styles */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-intro {
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .about-item {
+            text-align: center;
+            padding: 32px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: cardSlideIn 0.6s ease forwards;
+        }
+
+        .about-item:nth-child(1) { animation-delay: 0.1s; }
+        .about-item:nth-child(2) { animation-delay: 0.2s; }
+        .about-item:nth-child(3) { animation-delay: 0.3s; }
+        .about-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .about-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-2);
+            box-shadow: 0 15px 35px rgba(6, 182, 212, 0.3);
+        }
+
+        .about-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .about-label {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .mission-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .mission-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: var(--accent-2);
+        }
+
+        .mission-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.7s;
+            opacity: 0;
+        }
+
+        .exp-tag {
+            background: rgba(20, 184, 166, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-3);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .exp-tag:hover {
+            background: rgba(20, 184, 166, 0.3);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(20, 184, 166, 0.3);
+        }
+
+        /* Clients Section Styles */
+        .section-subheader {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 12px;
+        }
+
+        .clients-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .client-category {
+            margin-bottom: 80px;
+        }
+
+        .client-category h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 32px;
+            color: var(--text-main);
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .industry-badge {
+            background: var(--card-bg);
+            padding: 20px 24px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: cardSlideIn 0.6s ease forwards;
+        }
+
+        .industry-badge:nth-child(1) { animation-delay: 0.1s; }
+        .industry-badge:nth-child(2) { animation-delay: 0.15s; }
+        .industry-badge:nth-child(3) { animation-delay: 0.2s; }
+        .industry-badge:nth-child(4) { animation-delay: 0.25s; }
+        .industry-badge:nth-child(5) { animation-delay: 0.3s; }
+        .industry-badge:nth-child(6) { animation-delay: 0.35s; }
+        .industry-badge:nth-child(7) { animation-delay: 0.4s; }
+        .industry-badge:nth-child(8) { animation-delay: 0.45s; }
+
+        .industry-badge:hover {
+            transform: translateY(-5px);
+            background: rgba(124, 58, 237, 0.15);
+            border-color: var(--accent-1);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .testimonial-section {
+            margin-bottom: 80px;
+        }
+
+        .testimonial-section h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-main);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--soft-bg);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: cardSlideIn 0.6s ease forwards;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-3);
+            box-shadow: 0 15px 35px rgba(20, 184, 166, 0.3);
+        }
+
+        .stars {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .testimonial-author strong {
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.2));
+            padding: 60px 40px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            animation: fadeInScale 0.8s ease forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .cta-box h3 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .cta-box p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        /* Founder Section Styles */
+        .founder-section {
+            background: linear-gradient(180deg, rgba(13, 17, 23, 0) 0%, rgba(124, 58, 237, 0.05) 100%);
+        }
+
+        .founder-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .founder-card {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 24px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            box-shadow: 0 20px 60px rgba(124, 58, 237, 0.2);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .founder-image-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .founder-image-placeholder {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(124, 58, 237, 0.3);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4);
+            transition: all 0.4s ease;
+            animation: logoFloat 3s ease-in-out infinite;
+            overflow: hidden;
+            padding: 4px;
+        }
+
+        .founder-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .founder-image-placeholder:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(124, 58, 237, 0.6);
+        }
+
+        .founder-initial {
+            font-size: 5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .founder-badge {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .founder-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .founder-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .founder-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .founder-bio {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .founder-bio p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .founder-contact {
+            background: rgba(124, 58, 237, 0.1);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .founder-contact h4 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: var(--accent-2);
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--soft-bg);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .contact-link:hover {
+            background: rgba(124, 58, 237, 0.15);
+            transform: translateX(8px);
+            border-color: var(--accent-1);
+        }
+
+        .contact-link .icon {
+            font-size: 1.5rem;
+        }
+
+        .contact-link span:last-child {
+            font-size: 0.95rem;
+        }
+
+        .email-link:hover {
+            border-color: var(--accent-2);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .linkedin-link:hover {
+            border-color: #0077b5;
+            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
+        }
+
+        .instagram-link:hover {
+            border-color: #e4405f;
+            box-shadow: 0 5px 15px rgba(228, 64, 95, 0.3);
+        }
+
+        .founder-cta {
+            margin-top: 8px;
+        }
+
+        .founder-cta .btn {
+            width: 100%;
+            text-align: center;
+            display: block;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .founder-card {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+                gap: 40px;
+            }
+
+            .founder-image-placeholder {
+                width: 180px;
+                height: 180px;
+            }
+
+            .founder-initial {
+                font-size: 4rem;
+            }
+
+            .founder-name {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .founder-title {
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="logo-area">
-            <img src="WhatsApp Image 2025-12-06 at 10.38.16_d13843a6.jpg" alt="InsightFlux Logo" class="logo-img">
-            <span class="logo-text">InsightFlux Analytics</span>
+<!-- Background -->
+<div class="grid-bg"></div>
+<div class="particles">
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo-area">
+        <img src="WhatsApp Image 2025-12-06 at 10.38.16_d13843a6.jpg" class="logo-img">
+        <span class="logo-text">InsightFlux</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+
+        <!-- Dropdown -->
+        <div class="dropdown">
+            <a href="#services">Services ▾</a>
+            <div class="dropdown-content">
+                <a href="#services">Data Analytics</a>
+                <a href="#services">Data Visualization</a>
+                <a href="#services">Excel Automation</a>
+                <a href="#services">Power BI Dashboards</a>
+            </div>
         </div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#work">Our Work</a>
-            <a href="#clients">Clients</a>
-            <a href="#contact" class="nav-cta">Contact</a>
-        </nav>
-    </header>
+        <a href="#work">Work</a>
+        <a href="#founder">Founder</a>
+        <a href="#clients">Clients</a>
+        <a href="mailto:insightfluxa@gmail.com" class="nav-cta">Contact</a>
+    </nav>
+</header>
 
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div>
+            <p class="pill">AI • Automation • BI Dashboards</p>
+            <h1>Turn Your Data Into <span style="color:#7c3aed">Smarter Decisions</span></h1>
+            <p>InsightFlux Analytics helps you automate data cleaning, build intelligent dashboards, and unlock insights 10× faster using AI.</p>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-        <div class="hero-bg-gradient"></div>
+            <div class="hero-actions">
+                <a href="mailto:insightfluxa@gmail.com" class="btn primary">Get Free Consultation</a>
+                <a href="#services" class="btn ghost">Explore Services</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <div class="hero-content">
-            <div class="hero-text">
-                <p class="pill">AI • Automation • BI Dashboards</p>
+<!-- ABOUT -->
+<section id="about" class="section">
+    <div class="section-header">
+        <h2>About <span style="color:#06b6d4">InsightFlux</span></h2>
+    </div>
 
-                <h1>Turn Your Data Into <span>Smarter Decisions</span></h1>
-
-                <p class="hero-sub">
-                    InsightFlux Analytics helps you automate data cleaning, build intelligent dashboards,
-                    and unlock insights 10× faster using AI.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#contact" class="btn primary">Get a Free Consultation</a>
-                    <a href="#services" class="btn ghost">Explore Services</a>
+    <div class="about-content">
+        <div class="about-text">
+            <p class="about-intro">We are a team of data enthusiasts passionate about transforming complex data into actionable insights that drive business growth.</p>
+            
+            <div class="about-grid">
+                <div class="about-item">
+                    <div class="about-number">500+</div>
+                    <div class="about-label">Projects Delivered</div>
                 </div>
-
-                <div class="hero-metrics">
-                    <div>
-                        <h3>50+</h3>
-                        <p>Dashboards Built</p>
-                    </div>
-                    <div>
-                        <h3>10+</h3>
-                        <p>Industries Served</p>
-                    </div>
-                    <div>
-                        <h3>60–80%</h3>
-                        <p>Time Saved</p>
-                    </div>
+                <div class="about-item">
+                    <div class="about-number">50+</div>
+                    <div class="about-label">Happy Clients</div>
+                </div>
+                <div class="about-item">
+                    <div class="about-number">10×</div>
+                    <div class="about-label">Faster Insights</div>
+                </div>
+                <div class="about-item">
+                    <div class="about-number">24/7</div>
+                    <div class="about-label">Support Available</div>
                 </div>
             </div>
 
-            <div class="hero-card">
-                <div class="floating-badge">Live KPIs</div>
-                <h3>AI Insights Snapshot</h3>
-
-                <div class="stat-row">
-                    <span>Sales Growth</span>
-                    <span class="up">+18.4%</span>
-                </div>
-
-                <div class="stat-row">
-                    <span>Churn Risk</span>
-                    <span class="down">-9.2%</span>
-                </div>
-
-                <div class="stat-row">
-                    <span>On-time Reports</span>
-                    <span class="up">99.1%</span>
-                </div>
-
-                <div class="mini-chart">
-                    <span class="bar b1"></span>
-                    <span class="bar b2"></span>
-                    <span class="bar b3"></span>
-                    <span class="bar b4"></span>
-                    <span class="bar b5"></span>
-                </div>
-
-                <p class="hero-card-foot">Powered by AI-driven automation & analytics.</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ABOUT -->
-    <section id="about" class="section">
-        <div class="section-header">
-            <h2>About <span>InsightFlux</span></h2>
-            <p>
-                We are an AI-driven analytics startup focused on turning messy, complex data
-                into clear, actionable decisions for modern businesses.
-            </p>
-        </div>
-
-        <div class="about-grid">
-            <div class="about-card">
-                <h3>Our Vision</h3>
-                <p>
-                    To become the most trusted AI-powered analytics partner by delivering
-                    intelligent, automated, and actionable insights across industries.
-                </p>
-            </div>
-
-            <div class="about-card">
+            <div class="mission-box">
                 <h3>Our Mission</h3>
-                <ul>
-                    <li>Simplify complex data using AI-based automation.</li>
-                    <li>Empower teams with descriptive, diagnostic & prescriptive analytics.</li>
-                    <li>Democratize data access through smart dashboards.</li>
-                </ul>
+                <p>To empower businesses with intelligent analytics solutions that turn data chaos into clarity, helping organizations make confident, data-driven decisions in real-time.</p>
             </div>
 
-            <div class="about-pillars">
-                <div>
-                    <h4>AI-First</h4>
-                    <p>Automation at every step.</p>
-                </div>
-                <div>
-                    <h4>Business-Ready</h4>
-                    <p>Solutions aligned with decision-making.</p>
-                </div>
-                <div>
-                    <h4>Scalable</h4>
-                    <p>Built for growth.</p>
-                </div>
+            <div class="expertise-tags">
+                <span class="exp-tag">Python</span>
+                <span class="exp-tag">Power BI</span>
+                <span class="exp-tag">Excel VBA</span>
+                <span class="exp-tag">SQL</span>
+                <span class="exp-tag">Tableau</span>
+                <span class="exp-tag">Machine Learning</span>
+                <span class="exp-tag">Data Visualization</span>
+                <span class="exp-tag">Business Intelligence</span>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-
-    <!-- SERVICES -->
-    <section id="services" class="section section-gradient">
-        <div class="section-header light">
-            <h2>What We <span>Do</span></h2>
-            <p>End-to-end analytics – from raw data to automated insights.</p>
-        </div>
-
-        <div class="services-grid">
-            <div class="service-card">
-                <h3>Data Cleaning & Processing</h3>
-                <p>AI-powered cleaning, transformation, validation and modeling.</p>
-            </div>
-
-            <div class="service-card">
-                <h3>Smart Dashboards</h3>
-                <p>Power BI, Tableau and Excel dashboards with real-time insights.</p>
-            </div>
-
-            <div class="service-card">
-                <h3>Advanced Analytics</h3>
-                <p>Predictive & prescriptive analytics with AI recommendations.</p>
-            </div>
-
-            <div class="service-card">
-                <h3>Automation & Reporting</h3>
-                <p>Scheduled reporting, alerts & automated workflows.</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- WORK -->
-    <section id="work" class="section">
-        <div class="section-header">
-            <h2>Sample <span>Use Cases</span></h2>
-            <p>How InsightFlux adds value across domains.</p>
-        </div>
-
-        <div class="work-grid">
-            <div class="work-card">
-                <span class="tag">Education</span>
-                <h3>Student Performance Analytics</h3>
-                <p>Pass %, risk detection, faculty performance.</p>
-            </div>
-
-            <div class="work-card">
-                <span class="tag">Retail</span>
-                <h3>Sales & Customer Insights</h3>
-                <p>Product performance, behavior analytics, ROI.</p>
-            </div>
-
-            <div class="work-card">
-                <span class="tag">Healthcare</span>
-                <h3>Patient Flow Analytics</h3>
-                <p>Resource planning and operational efficiency.</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- CLIENTS -->
-    <section id="clients" class="section section-soft">
-        <div class="section-header">
-            <h2>Industries We <span>Serve</span></h2>
-        </div>
-
-        <div class="client-grid">
-            <div class="client-chip">🎓 Educational Institutions</div>
-            <div class="client-chip">🏥 Healthcare</div>
-            <div class="client-chip">🛒 Retail</div>
-            <div class="client-chip">🏭 Manufacturing</div>
-            <div class="client-chip">🏦 Finance</div>
-        </div>
-    </section>
-
-
-    <!-- CONTACT -->
-    <section id="contact" class="section contact-section">
-        <div class="section-header">
-            <h2>Let’s <span>Talk Data</span></h2>
-            <p>Tell us your data challenges.</p>
-        </div>
-
-        <div class="contact-grid">
-
-            <!-- FORM WITH WORKING BACKEND -->
-            <form action="https://formsubmit.co/insightfluxa@gmail.com" method="POST" class="contact-form">
-
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-
-    <div class="form-row">
-        <input type="text" name="First_Name" placeholder="First Name" required>
-        <input type="text" name="Last_Name" placeholder="Last Name" required>
+<!-- SERVICES -->
+<section id="services" class="section">
+    <div class="section-header">
+        <h2>Our <span style="color:#7c3aed">Services</span></h2>
     </div>
 
-    <div class="form-row">
-        <input type="email" name="Email" placeholder="Email" required>
-        <input type="tel" name="Phone" placeholder="Phone Number" required>
+    <div class="services-grid">
+        <div class="service-card">
+            <h3>Data Analytics</h3>
+            <p>Transform raw data into insights with AI, data models, and performance reporting.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Data Visualization</h3>
+            <p>Create stunning dashboards and visual stories with BI tools.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Excel Automation</h3>
+            <p>Automate reports, data cleaning, and workflows using advanced Excel & VBA.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Power BI Dashboards</h3>
+            <p>Build interactive dashboards with custom DAX, KPIs, and real-time analytics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section section-soft">
+    <div class="section-header">
+        <h2>Our <span style="color:#14b8a6">Work</span></h2>
     </div>
 
-    <textarea name="Message" rows="5" placeholder="Tell us about your project…" required></textarea>
+    <div class="work-grid">
+        <div class="work-card">
+            <span class="tag">Sales</span>
+            <h3>Sales Forecasting Dashboard</h3>
+            <p>Predict next quarter revenue using historical data and trend analysis.</p>
+        </div>
 
-    <button type="submit" class="btn primary full">Send Message</button>
-</form>
+        <div class="work-card">
+            <span class="tag">Marketing</span>
+            <h3>Customer Segmentation</h3>
+            <p>Cluster-based segmentation to optimize marketing campaigns.</p>
+        </div>
 
-            <!-- CONTACT INFO -->
-            <div class="contact-info">
-                <h3>Reach Us</h3>
-                <p><strong>Email:</strong> insightfluxa@gmail.com</p>
-                <p><strong>Phone:</strong> +91 8608672282</p>
-                <p><strong>Location:</strong> Coimbatore, Tamil Nadu</p>
+        <div class="work-card">
+            <span class="tag">HR</span>
+            <h3>Employee Attrition Prediction</h3>
+            <p>Identify high-risk employees and improve retention strategies.</p>
+        </div>
+
+        <div class="work-card">
+            <span class="tag">Finance</span>
+            <h3>Financial Risk Analysis</h3>
+            <p>Variance models, Cashflow forecasting, and risk scoring.</p>
+        </div>
+
+        <div class="work-card">
+            <span class="tag">Education</span>
+            <h3>Student Performance Analytics</h3>
+            <p>Department, regulation & subject-wise pass percentage analysis.</p>
+        </div>
+
+        <div class="work-card">
+            <span class="tag">Retail</span>
+            <h3>Inventory Optimization</h3>
+            <p>Reorder automation, stock forecasting, and SKU analytics.</p>
+        </div>
+
+        <div class="work-card">
+            <span class="tag">Operations</span>
+            <h3>Manufacturing Efficiency Insights</h3>
+            <p>Downtime tracking, cycle time, and defect analytics.</p>
+        </div>
+
+        <div class="work-card">
+            <span class="tag">Business</span>
+            <h3>KPI Performance Dashboard</h3>
+            <p>Unified dashboard for Sales, HR, Operations & Finance KPIs.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" class="section founder-section">
+    <div class="section-header">
+        <h2>Meet the <span style="color:#7c3aed">Founder</span></h2>
+        <p class="section-subheader">The visionary behind InsightFlux Analytics</p>
+    </div>
+
+    <div class="founder-container">
+        <div class="founder-card">
+            <div class="founder-image-wrapper">
+                <div class="founder-image-placeholder">
+                    <img src="Screenshot 2025-12-07 100417.png" alt="Sudharsan V" class="founder-img">
+                </div>
+                <div class="founder-badge">Founder & Lead Analyst</div>
             </div>
 
+            <div class="founder-info">
+                <h3 class="founder-name">SUDHARSAN V</h3>
+                <p class="founder-title">Founder of InsightFlux Analytics | Freelance Data Analytics Specialist</p>
+                
+                <div class="founder-bio">
+                    <p>Passionate about transforming complex data into actionable insights, Sudharsan founded InsightFlux Analytics to help businesses leverage the power of data-driven decision making. With expertise in AI, automation, and business intelligence, he has successfully delivered 500+ projects across diverse industries.</p>
+                    <p>As a freelance analytics specialist, Sudharsan combines technical excellence with a deep understanding of business needs, creating customized solutions that drive real results.</p>
+                </div>
+
+                <div class="founder-contact">
+                    <h4>Connect with Sudharsan</h4>
+                    <div class="contact-links">
+                        <a href="mailto:sudharsanvalampuri06@gmail.com" class="contact-link email-link">
+                            <span class="icon">📧</span>
+                            <span>sudharsanvalampuri06@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sudharsanvalampuri" target="_blank" class="contact-link linkedin-link">
+                            <span class="icon">💼</span>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="https://www.instagram.com/insightfluxanalytics?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="contact-link instagram-link">
+                            <span class="icon">📸</span>
+                            <span>@insightfluxanalytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="founder-cta">
+                    <a href="mailto:sudharsanvalampuri06@gmail.com" class="btn primary">Schedule a Consultation</a>
+                </div>
+            </div>
         </div>
-    </section>
+    </div>
+</section>
 
+<!-- CLIENTS -->
+<section id="clients" class="section">
+    <div class="section-header">
+        <h2>Trusted by <span style="color:#14b8a6">Leading Businesses</span></h2>
+        <p class="section-subheader">We've partnered with organizations across industries to deliver data excellence</p>
+    </div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>© 2025 InsightFlux Analytics • All Rights Reserved</p>
-    </footer>
+    <div class="clients-container">
+        <div class="client-category">
+            <h3>Industries We Serve</h3>
+            <div class="industry-grid">
+                <div class="industry-badge">🏭 Manufacturing</div>
+                <div class="industry-badge">🏦 Finance & Banking</div>
+                <div class="industry-badge">🛒 E-commerce & Retail</div>
+                <div class="industry-badge">🏥 Healthcare</div>
+                <div class="industry-badge">🎓 Education</div>
+                <div class="industry-badge">📱 Technology</div>
+                <div class="industry-badge">🚗 Automotive</div>
+                <div class="industry-badge">🏗️ Real Estate</div>
+            </div>
+        </div>
+
+        <div class="testimonial-section">
+            <h3>What Our Clients Say</h3>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"InsightFlux transformed our raw data into powerful dashboards. We now make decisions 3x faster!"</p>
+                    <div class="testimonial-author">
+                        <strong>Rajesh Kumar</strong>
+                        <span>CEO, TechVision Solutions</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"The Excel automation saved us 15 hours per week. Incredible ROI and professional service."</p>
+                    <div class="testimonial-author">
+                        <strong>Priya Sharma</strong>
+                        <span>Operations Manager, RetailHub</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Their Power BI dashboards gave us real-time visibility into our entire business. Game changer!"</p>
+                    <div class="testimonial-author">
+                        <strong>Michael Chen</strong>
+                        <span>CFO, GlobalTrade Inc</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>Ready to Transform Your Data?</h3>
+            <p>Join 50+ businesses that trust InsightFlux for their analytics needs</p>
+            <a href="mailto:insightfluxa@gmail.com" class="btn primary">Start Your Project Today</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    © 2025 InsightFlux Analytics — Powered by AI & Automation<br>
+    <a href="mailto:insightfluxa@gmail.com" style="color: var(--accent-2); text-decoration: none; margin-top: 8px; display: inline-block;">insightfluxa@gmail.com</a>
+</footer>
 
 </body>
 </html>
